@@ -2261,53 +2261,67 @@
 <style>
 .dq-locked body>*:not(#dqGate){display:none!important}
 #dqGate{display:none}
+#login{display:none!important}
 .dq-locked #dqGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));
- background:radial-gradient(1200px 600px at 20% -10%,#1d2a44 0%,#0B1220 60%);color:#F6F7F9;font-family:-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+ background:radial-gradient(1200px 600px at 20% -10%,#1d2a44 0%,#0B1220 60%);color:#F6F7F9;font-family:-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;text-align:left}
 #dqGate .card{width:100%;max-width:420px;background:#131D31;border:1px solid #26324a;border-top:4px solid #C89B3C;border-radius:14px;padding:30px 26px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
 #dqGate .brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#C89B3C;margin:0 0 14px}
 #dqGate h1{font-size:28px;line-height:1.2;margin:0 0 6px;color:#fff}
-#dqGate .sub{font-size:15px;color:#cbd5e1;margin:0 0 22px;line-height:1.5}
-#dqGate label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px}
-#dqGate input{width:100%;font-size:18px;letter-spacing:.06em;padding:12px 14px;border-radius:8px;border:1px solid #3a4763;background:#0B1220;color:#fff;font-family:"SF Mono",Consolas,monospace;text-transform:uppercase}
+#dqGate .sub{font-size:15px;color:#cbd5e1;margin:0 0 20px;line-height:1.5}
+#dqGate label{display:block;font-size:13px;color:#cbd5e1;margin:12px 0 6px}
+#dqGate input{width:100%;font-size:18px;padding:12px 14px;border-radius:8px;border:1px solid #3a4763;background:#0B1220;color:#fff}
 #dqGate input:focus{outline:2px solid #C89B3C;outline-offset:1px}
-#dqGate button{margin-top:14px;width:100%;font-size:16px;font-weight:700;padding:12px;border:0;border-radius:8px;background:#C89B3C;color:#0B1220;cursor:pointer}
+#dqGate button{margin-top:18px;width:100%;font-size:16px;font-weight:700;padding:12px;border:0;border-radius:8px;background:#C89B3C;color:#0B1220;cursor:pointer}
 #dqGate button:disabled{opacity:.6;cursor:wait}
 #dqGate .err{min-height:22px;margin:10px 0 0;font-size:14px;color:#fca5a5}
-#dqGate .help{margin:18px 0 0;font-size:13px;color:#94a3b8;line-height:1.55}
+#dqGate .help{margin:16px 0 0;font-size:13px;color:#94a3b8;line-height:1.55}
 #dqGate .help a{color:#E9D9B2}
 </style>
 <div id="dqGate">
  <form class="card" id="dqGateForm" autocomplete="off">
   <p class="brand">SinoBridge · Deutsch Quest</p>
   <h1>Deutsch Quest<br>完整版 · Vollversion</h1>
-  <p class="sub">请输入您的访问码。<br>Bitte geben Sie Ihren Zugangscode ein.</p>
-  <label for="dqGateCode">访问码 · Zugangscode</label>
-  <input id="dqGateCode" name="code" placeholder="DQ-001-XXXX-XXXX" autocapitalize="characters" spellcheck="false" required>
+  <p class="sub">请输入老师给你的用户名和密码。<br>Bitte Benutzername und Passwort eingeben.</p>
+  <label for="dqGateUser">用户名 · Benutzername</label>
+  <input id="dqGateUser" autocapitalize="none" spellcheck="false" required>
+  <label for="dqGatePass">密码 · Passwort</label>
+  <input id="dqGatePass" type="password" autocapitalize="none" spellcheck="false" required>
   <button type="submit" id="dqGateBtn">开始学习 · Starten</button>
   <p class="err" id="dqGateErr" role="alert"></p>
-  <p class="help">没有访问码？· Kein Code?<br><a href="https://sinobridge-ai.com/zh/sprachloesungen.html#kontakt">联系我们 · Kontakt</a> · 微信 / WeChat: 619570393</p>
+  <p class="help">还没有账号？· Noch kein Zugang?<br><a href="https://sinobridge-ai.com/zh/sprachloesungen.html#kontakt">联系我们 · Kontakt</a> · 微信 / WeChat: 619570393</p>
  </form>
 </div>
 <script src="access.js"></script>
 <script>
 (function(){
  var root=document.documentElement, KEY='dq_access';
- function norm(c){return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+ function nu(u){return String(u||'').trim().toLowerCase()}
  function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){
    return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
  function ok(h){return (window.DQ_ACCESS||[]).some(function(e){return e&&e.hash===h&&e.active!==false})}
- function unlock(){root.classList.remove('dq-locked')}
- try{var s=sessionStorage.getItem(KEY); if(s&&ok(s)) unlock(); else sessionStorage.removeItem(KEY)}catch(e){}
- var f=document.getElementById('dqGateForm'),inp=document.getElementById('dqGateCode'),err=document.getElementById('dqGateErr'),btn=document.getElementById('dqGateBtn');
+ function sess(){try{return JSON.parse(sessionStorage.getItem(KEY)||'null')}catch(e){return null}}
+ // Spiel-Login nur mit dem freigegebenen Konto
+ var _login=login;
+ function enter(u,p){
+   var k=keyFor(u); try{var d=JSON.parse(localStorage.getItem(k)||'null'); if(d&&d.pass!==p){d.pass=p;localStorage.setItem(k,JSON.stringify(d))}}catch(e){}
+   document.getElementById('loginName').value=u; document.getElementById('loginPass').value=p;
+   var a=window.alert; window.alert=function(){}; try{_login()}finally{window.alert=a}
+ }
+ login=function(){var s=sess(); if(s) enter(s.u,s.p)}; window.login=login;
+ logout=function(){try{save()}catch(e){} try{sessionStorage.removeItem(KEY)}catch(e){} location.reload()}; window.logout=logout;
+ function open(u,p){root.classList.remove('dq-locked'); enter(u,p)}
+ function restore(){var s=sess(); if(s&&ok(s.h)) open(s.u,s.p); else {try{sessionStorage.removeItem(KEY)}catch(e){}}}
+ if(document.readyState==='complete') setTimeout(restore,0); else window.addEventListener('load',function(){setTimeout(restore,0)});
+ var f=document.getElementById('dqGateForm'),iu=document.getElementById('dqGateUser'),ip=document.getElementById('dqGatePass'),err=document.getElementById('dqGateErr'),btn=document.getElementById('dqGateBtn');
  f.addEventListener('submit',function(ev){ev.preventDefault();err.textContent='';
-   var c=norm(inp.value); if(!c){return}
+   var u=nu(iu.value),p=String(ip.value||'').trim(); if(!u||!p) return;
    if(!window.crypto||!crypto.subtle){err.textContent='请使用最新版浏览器打开 · Bitte einen aktuellen Browser verwenden.';return}
    btn.disabled=true;
-   sha(c).then(function(h){btn.disabled=false;
-     if(ok(h)){try{sessionStorage.setItem(KEY,h)}catch(e){} unlock(); window.scrollTo(0,0)}
-     else{err.textContent='访问码不正确或已停用 · Code ungültig oder deaktiviert.'; inp.select()}
+   sha(u+':'+p).then(function(h){btn.disabled=false;
+     if(ok(h)){try{sessionStorage.setItem(KEY,JSON.stringify({h:h,u:u,p:p}))}catch(e){} open(u,p); window.scrollTo(0,0)}
+     else{err.textContent='用户名或密码不正确，或账号已停用 · Benutzername oder Passwort falsch bzw. deaktiviert.'; ip.select()}
    },function(){btn.disabled=false;err.textContent='出错了，请重试 · Fehler, bitte erneut versuchen.'})});
- if(root.classList.contains('dq-locked')) setTimeout(function(){inp.focus()},50);
+ if(root.classList.contains('dq-locked')) setTimeout(function(){iu.focus()},50);
 })();
 </script>
 </body>
