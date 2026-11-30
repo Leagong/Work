@@ -105,6 +105,10 @@ assert "Lektion 6" not in free or True
 
 # ---------- Vollversion ----------
 full = base
+# Vollversion: alle 50 Lektionen sofort offen
+full = sub1(r"const FIRST_UNLOCKED_LESSON = \d+;", "const FIRST_UNLOCKED_LESSON = 50;", full)
+full = full.replace("每课需100%任务完成解锁下一课", "完整版 · 全部 50 课已开放")
+full = full.replace("${pct>=100?'✅ 可解锁':'⏳ 需100%正确才能解锁下一课'}", "${pct>=100?'✅ 已完成':'⏳ 完成全部任务即可打勾'}")
 full = sub1(r"<title>[^<]*</title>",
             '<title>Deutsch Quest · Vollversion</title>\n    <meta name="robots" content="noindex, nofollow">\n'
             '    <meta name="referrer" content="no-referrer">\n'
