@@ -648,7 +648,7 @@
             <div class="brand">
                 <div class="logo">🇩🇪</div>
                 <div>
-                    <h1 style="color:#ffffff;">Deutsch Quest V7</h1>
+                    <h1 style="color:#ffffff;">Deutsch Quest</h1>
                     <div class="small" style="color:#ffffff;">A1-A2 · 50课 · 渐进式 · 循环复习</div>
                 </div>
             </div>
@@ -691,9 +691,9 @@
                     <div class="xpbar"><div id="xpfill" class="xpfill"></div></div>
                     <b id="xpText">XP 0 / 100</b>
                     <div style="margin:12px 0;font-size:14px;color:#3d5f8a;"><span id="unlockedCount">0</span> / 50 课已解锁</div>
-                    <div id="dqLic" style="margin:10px auto 14px;max-width:340px;text-align:left;font-size:13px;color:#3d5f8a;">
-                        <div id="dqLicStatus" style="margin-bottom:6px;"></div>
-                        <div style="display:flex;gap:6px;"><input id="dqCode" placeholder="DQA1-XXXX-XXXX" autocomplete="off" style="flex:1;min-width:0;padding:8px;border-radius:8px;border:1px solid #b9c7dd;"><button class="secondary" onclick="dqRedeem()">🔑 兑换</button></div>
+                    <div id="dqFree" style="margin:10px auto 14px;max-width:340px;font-size:13px;color:#3d5f8a;">
+                        <div style="margin-bottom:6px;">✅ 第 1–5 课免费 · Lektion 1–5 kostenlos</div>
+                        <button class="secondary" onclick="dqBuy()">🔓 完整版 · Vollversion</button>
                     </div>
                     <div class="flex" style="justify-content:center;">
                         <button class="secondary" onclick="show('lessons')">📖 课程</button>
@@ -809,418 +809,7 @@
         // ============================================================
         //  DATA · 50 Lektionen
         // ============================================================
-        const LESSONS = [];
-
-        function L(id, title, theme, words, phrases, dialogs, verbData) {
-            return { id, title, theme, words, phrases, dialogs: dialogs || [], verbData: verbData || null };
-        }
-
-        function w(de, zh, pic) { return [de, zh, pic]; }
-
-        // ---- Lektion 1-5: 基础 ----
-        LESSONS.push(L(1, "Hallo! 问候", "👋", [
-            w("Hallo", "你好", "👋"),
-            w("Tschüss", "再见", "🚶"),
-            w("Danke", "谢谢", "🙏"),
-            w("Bitte", "请/不客气", "🤲"),
-            w("ja", "是", "✅"),
-            w("nein", "不", "❌"),
-            w("gut", "好", "👍"),
-            w("schlecht", "不好", "👎"),
-            w("Lehrer", "老师", "👨‍🏫"),
-            w("Schüler", "学生", "🧒"),
-            w("Buch", "书", "📘"),
-            w("Stift", "笔", "✏️")
-        ], ["Hallo!", "Tschüss!", "Danke!", "Bitte!", "Wie geht's?", "Mir geht's gut."],
-        [{ sp: "Lehrer", en: "老师", lines: ["A: Guten Morgen, Herr Lehrer!", "B: Guten Morgen! Wie geht es dir?"] }],
-        { verb: "sein", forms: { "ich": "bin", "du": "bist", "er / sie / es": "ist", "wir": "sind", "ihr": "seid",
-                "sie / Sie": "sind" } }
-        ));
-
-        LESSONS.push(L(2, "Ich heiße... 介绍", "🪪", [
-            w("ich", "我", "🙋"),
-            w("du", "你", "👉"),
-            w("er", "他", "🙋‍♂️"),
-            w("sie", "她", "🙋‍♀️"),
-            w("wir", "我们", "👨‍👩‍👧"),
-            w("Name", "名字", "📛"),
-            w("Junge", "男孩", "👦"),
-            w("Mädchen", "女孩", "👧"),
-            w("Kind", "孩子", "🧒"),
-            w("Freund", "朋友", "🤝"),
-            w("Deutschland", "德国", "🇩🇪"),
-            w("China", "中国", "🇨🇳")
-        ], ["Ich heiße Leo.", "Wie heißt du?", "Ich komme aus China.", "Ich bin ein Schüler."],
-        [{ sp: "Anna", en: "安娜", lines: ["A: Hallo! Ich heiße Anna.", "B: Hallo Anna! Ich heiße Tom.",
-                "A: Woher kommst du?", "B: Ich komme aus China."] }],
-        { verb: "heißen", forms: { "ich": "heiße", "du": "heißt", "er / sie / es": "heißt", "wir": "heißen",
-                "ihr": "heißt", "sie / Sie": "heißen" } }
-        ));
-
-        LESSONS.push(L(3, "Zahlen 1-20", "🔢", [
-            w("eins", "一", "1️⃣"),
-            w("zwei", "二", "2️⃣"),
-            w("drei", "三", "3️⃣"),
-            w("vier", "四", "4️⃣"),
-            w("fünf", "五", "5️⃣"),
-            w("sechs", "六", "6️⃣"),
-            w("sieben", "七", "7️⃣"),
-            w("acht", "八", "8️⃣"),
-            w("neun", "九", "9️⃣"),
-            w("zehn", "十", "🔟"),
-            w("elf", "十一", "1️⃣1️⃣"),
-            w("zwölf", "十二", "1️⃣2️⃣")
-        ], ["Ich bin elf.", "Wie alt?", "Zwei Bücher.", "Zehn Euro."],
-        [{ sp: "Tom", en: "汤姆", lines: ["A: Wie alt?", "B: Zwölf.", "A: Ich bin elf."] }], null
-        ));
-
-        LESSONS.push(L(4, "Farben 颜色", "🎨", [
-            w("rot", "红色", "🔴"),
-            w("blau", "蓝色", "🔵"),
-            w("gelb", "黄色", "🟡"),
-            w("grün", "绿色", "🟢"),
-            w("schwarz", "黑色", "⚫"),
-            w("weiß", "白色", "⚪"),
-            w("braun", "棕色", "🟤"),
-            w("rosa", "粉色", "🌸"),
-            w("orange", "橙色", "🟠"),
-            w("lila", "紫色", "🟣")
-        ], ["Der Ball ist blau.", "Meine Tasche ist rot.", "Welche Farbe?", "Das ist bunt!"],
-        [{ sp: "Lena", en: "莱娜", lines: ["A: Welche Farbe?", "B: Braun.", "A: Schwarz-weiß."] }], null
-        ));
-
-        LESSONS.push(L(5, "Familie 家庭", "👨‍👩‍👧", [
-            w("Mama", "妈妈", "👩"),
-            w("Papa", "爸爸", "👨"),
-            w("Mutter", "母亲", "母亲"),
-            w("Vater", "父亲", "父亲"),
-            w("Bruder", "兄弟", "👦"),
-            w("Schwester", "姐妹", "👧"),
-            w("Oma", "奶奶", "👵"),
-            w("Opa", "爷爷", "👴"),
-            w("Familie", "家庭", "👨‍👩‍👧"),
-            w("Baby", "宝宝", "👶"),
-            w("Eltern", "父母", "👪"),
-            w("Cousin", "表兄弟", "🧒")
-        ], ["Meine Mama.", "Ich habe Bruder.", "Große Familie.", "Mein Vater."],
-        [{ sp: "Emma", en: "艾玛", lines: ["A: Meine Familie.", "B: Wer?", "A: Mama.", "B: Bruder?"] }],
-        { verb: "haben", forms: { "ich": "habe", "du": "hast", "er / sie / es": "hat", "wir": "haben", "ihr": "habt",
-                "sie / Sie": "haben" } }
-        ));
-
-        const lessonTitles = [
-            "Schule 学校", "Tiere 动物", "Obst 水果", "Essen 食物", "Körper 身体",
-            "Kleidung 衣服", "Zuhause 家里", "Spielzeug 玩具", "Verben 1 动作", "Verben 2 日常",
-            "Wetter 天气", "Wochentage 星期", "Monate 月份", "Zeit 时间", "Sport 运动",
-            "Gefühle 情绪", "Orte 地点", "Verkehr 交通", "Einkaufen 购物", "Restaurant 餐厅",
-            "Grammatik sein", "Grammatik haben", "Fragen 提问", "Präpositionen 位置", "Adjektive 形容词",
-            "Natur 自然", "Geburtstag 生日", "Hobbys 爱好", "Medien 电子", "Gesundheit 健康",
-            "Reisen 旅行", "Deutschland 文化", "Alltag 日常", "Dialoge 综合", "A1 Prüfung",
-            "A2 Perfekt", "A2 Modalverben", "A2 Nebensätze", "A2 Dativ/Akkusativ", "A2 Adjektivdeklination",
-            "A2 Reflexiv", "A2 Temporal", "A2 Komparativ", "A2 Genitiv", "A2 Finale"
-        ];
-        const lessonThemes = ["🏫", "🐶", "🍎", "🍽️", "🧍", "👕", "🏠", "🧸", "🏃", "🌅", "☀️", "📅", "🗓️", "🕒", "⚽", "😊",
-            "📍", "🚌", "🛒", "🍴", "🧩", "🎒", "❓", "📦", "✨", "🌳", "🎂", "🎮", "💻", "🏥", "🧳", "🇩🇪", "🏡", "💬", "🏆",
-            "⏳", "🔧", "🔗", "🗝️", "🌈", "🔄", "🕰️", "📊", "🔑", "🎓"
-        ];
-
-        // ---- Lektion 6-50: 每课主题词汇严格匹配课程标题 ----
-        // 每课: words(严格属于该主题) / phrases(4句常用句) / verbData(可选动词变位)
-        // A2 课程 (41-50) 额外补充 A2 语法相关新词与常用句
-        function vb(verb, ich, du, er, wir, ihr, sie) {
-            // 标准6行变位表：ich / du / er,sie,es(合并一行) / wir / ihr / sie,Sie(合并一行)
-            // 之前版本用重复的"sie"键会互相覆盖，导致该行显示错误的变位形式，现已修复为清晰的6个不重复键。
-            return { verb, forms: { "ich": ich, "du": du, "er / sie / es": er, "wir": wir, "ihr": ihr, "sie / Sie": sie } };
-        }
-
-        const lessonData = [
-            // 6 Schule 学校
-            { words: [w("Schule","学校","🏫"),w("Klasse","班级","🎓"),w("Tafel","黑板","⬛"),w("Tisch","桌子","🍽️"),
-                w("Stuhl","椅子","💺"),w("Heft","本子","📒"),w("Lineal","尺子","📏"),w("Radiergummi","橡皮","⬜"),
-                w("Tasche","书包","🎒"),w("Kleber","胶水","🧴")],
-                phrases: ["Ich gehe in die Schule.","Das ist mein Heft.","Die Tafel ist schwarz.","Ich sitze auf dem Stuhl."],
-                verb: vb("lernen","lerne","lernst","lernt","lernen","lernt","lernen") },
-            // 7 Tiere 动物
-            { words: [w("Hund","狗","🐶"),w("Katze","猫","🐱"),w("Fisch","鱼","🐟"),w("Vogel","鸟","🐦"),
-                w("Pferd","马","🐴"),w("Kuh","奶牛","🐄"),w("Schwein","猪","🐷"),w("Hase","兔子","🐰"),
-                w("Maus","老鼠","🐭"),w("Bär","熊","🐻"),w("Ente","鸭子","🦆"),w("Tiger","老虎","🐯")],
-                phrases: ["Der Hund bellt.","Die Katze schläft.","Ich habe einen Hund.","Das Pferd läuft schnell."],
-                verb: null },
-            // 8 Obst 水果
-            { words: [w("Apfel","苹果","🍎"),w("Banane","香蕉","🍌"),w("Orange","橙子","🍊"),w("Birne","梨","🍐"),
-                w("Traube","葡萄","🍇"),w("Erdbeere","草莓","🍓"),w("Zitrone","柠檬","🍋"),w("Melone","西瓜","🍉"),
-                w("Kirsche","樱桃","🍒"),w("Pfirsich","桃子","🍑")],
-                phrases: ["Ich esse einen Apfel.","Die Banane ist gelb.","Magst du Erdbeeren?","Der Apfel ist süß."],
-                verb: null },
-            // 9 Essen 食物
-            { words: [w("Brot","面包","🍞"),w("Milch","牛奶","🥛"),w("Wasser","水","💧"),w("Saft","果汁","🧃"),
-                w("Käse","奶酪","🧀"),w("Ei","鸡蛋","🥚"),w("Reis","米饭","🍚"),w("Nudeln","面条","🍜"),
-                w("Suppe","汤","🍲"),w("Kuchen","蛋糕","🍰")],
-                phrases: ["Ich trinke Wasser.","Das Brot ist frisch.","Ich esse gern Suppe.","Der Kuchen schmeckt gut."],
-                verb: vb("essen","esse","isst","isst","essen","esst","essen") },
-            // 10 Körper 身体
-            { words: [w("Kopf","头","🗣️"),w("Auge","眼睛","👁️"),w("Nase","鼻子","👃"),w("Mund","嘴","👄"),
-                w("Ohr","耳朵","👂"),w("Hand","手","✋"),w("Arm","胳膊","💪"),w("Bein","腿","🦵"),
-                w("Fuß","脚","🦶"),w("Haar","头发","💇")],
-                phrases: ["Ich habe zwei Hände.","Mein Kopf tut weh.","Die Nase ist klein.","Meine Augen sind braun."],
-                verb: null },
-            // 11 Kleidung 衣服
-            { words: [w("Hemd","衬衫","👔"),w("Hose","裤子","👖"),w("Kleid","连衣裙","👗"),w("Rock","裙子","裙子"),
-                w("Jacke","夹克","🧥"),w("Mantel","大衣","🥶"),w("Schuhe","鞋子","👞"),w("Socken","袜子","🧦"),
-                w("Mütze","帽子","🧢"),w("Pullover","毛衣","🧶")],
-                phrases: ["Ich trage eine Jacke.","Die Hose ist blau.","Meine Schuhe sind neu.","Er trägt einen Pullover."],
-                verb: vb("tragen","trage","trägst","trägt","tragen","tragt","tragen") },
-            // 12 Zuhause 家里
-            { words: [w("Haus","房子","🏠"),w("Zimmer","房间","🖼️"),w("Küche","厨房","🍳"),w("Bad","浴室","🛁"),
-                w("Garten","花园","🌳"),w("Tür","门","🚪"),w("Fenster","窗户","窗户"),w("Bett","床","🛏️"),
-                w("Sofa","沙发","🛋️"),w("Lampe","灯","💡")],
-                phrases: ["Wir wohnen in einem Haus.","Die Küche ist groß.","Ich schlafe im Bett.","Das Fenster ist offen."],
-                verb: vb("wohnen","wohne","wohnst","wohnt","wohnen","wohnt","wohnen") },
-            // 13 Spielzeug 玩具
-            { words: [w("Puppe","娃娃","娃娃"),w("Ball","球","⚽"),w("Auto","汽车","🚗"),w("Bauklötze","积木","🧱"),
-                w("Teddybär","泰迪熊","🧸"),w("Drachen","风筝","风筝"),w("Puzzle","拼图","🧩"),w("Roboter","机器人","🤖"),
-                w("Luftballon","气球","🎈"),w("Brettspiel","桌游","🎲")],
-                phrases: ["Ich spiele mit dem Ball.","Der Teddybär ist weich.","Wir spielen ein Brettspiel.","Das ist mein Auto."],
-                verb: vb("spielen","spiele","spielst","spielt","spielen","spielt","spielen") },
-            // 14 Verben 1 动作
-            { words: [w("gehen","去","🚶"),w("kommen","来","🚗"),w("machen","做","🔨"),w("sehen","看","👀"),
-                w("lesen","读","📖"),w("schreiben","写","✍️"),w("essen","吃","🍽️"),w("trinken","喝","🥤"),
-                w("laufen","跑","🏃"),w("springen","跳","🤸")],
-                phrases: ["Ich gehe zur Schule.","Wir gehen ins Kino.","Er liest ein Buch.","Die Kinder laufen schnell."],
-                verb: vb("gehen","gehe","gehst","geht","gehen","geht","gehen") },
-            // 15 Verben 2 日常
-            { words: [w("aufstehen","起床","⏰"),w("waschen","洗","🧼"),w("anziehen","穿衣","👕"),w("frühstücken","吃早饭","🥐"),
-                w("arbeiten","工作","💼"),w("kochen","做饭","🍳"),w("aufräumen","收拾","🧹"),w("fernsehen","看电视","📺"),
-                w("duschen","淋浴","🚿"),w("schlafen","睡觉","😴")],
-                phrases: ["Ich stehe um 7 Uhr auf.","Wir kochen zusammen.","Er räumt sein Zimmer auf.","Am Abend sehe ich fern."],
-                verb: vb("kochen","koche","kochst","kocht","kochen","kocht","kochen") },
-            // 16 Wetter 天气
-            { words: [w("Sonne","太阳","☀️"),w("Regen","雨","🌧️"),w("Schnee","雪","❄️"),w("Wind","风","💨"),
-                w("Wolke","云","☁️"),w("Gewitter","雷雨","⛈️"),w("warm","温暖","🌡️"),w("kalt","冷","🥶"),
-                w("windig","有风","🍃"),w("sonnig","晴朗","🌞")],
-                phrases: ["Heute ist es sonnig.","Es regnet stark.","Im Winter schneit es.","Das Wetter ist kalt."],
-                verb: null },
-            // 17 Wochentage 星期
-            { words: [w("Montag","星期一","星期一"),w("Dienstag","星期二","星期二"),w("Mittwoch","星期三","星期三"),
-                w("Donnerstag","星期四","星期四"),w("Freitag","星期五","星期五"),w("Samstag","星期六","星期六"),w("Sonntag","星期天","星期天")],
-                phrases: ["Heute ist Montag.","Am Freitag habe ich frei.","Welcher Tag ist heute?","Am Wochenende schlafe ich lange."],
-                verb: null },
-            // 18 Monate 月份
-            { words: [w("Januar","一月","一月"),w("Februar","二月","二月"),w("März","三月","三月"),w("April","四月","四月"),
-                w("Mai","五月","五月"),w("Juni","六月","六月"),w("Juli","七月","七月"),w("August","八月","八月"),
-                w("September","九月","九月"),w("Oktober","十月","十月"),w("November","十一月","十一月"),w("Dezember","十二月","十二月")],
-                phrases: ["Mein Geburtstag ist im Mai.","Der Winter beginnt im Dezember.","Wie viele Monate hat ein Jahr?","Im August ist es heiß."],
-                verb: null },
-            // 19 Zeit 时间
-            { words: [w("Uhr","点/钟","🕐"),w("Minute","分钟","⏱️"),w("Stunde","小时","⏰"),w("Morgen","早晨","🌅"),
-                w("Mittag","中午","☀️"),w("Abend","晚上","🌆"),w("Nacht","夜晚","🌙"),w("heute","今天","📅"),
-                w("morgen","明天","➡️"),w("gestern","昨天","⬅️")],
-                phrases: ["Wie spät ist es?","Es ist acht Uhr.","Heute Abend gehe ich aus.","Gestern war ich zu Hause."],
-                verb: null },
-            // 20 Sport 运动
-            { words: [w("Fußball","足球","⚽"),w("Basketball","篮球","🏀"),w("Schwimmen","游泳","🏊"),w("Tennis","网球","🎾"),
-                w("Radfahren","骑自行车","🚴"),w("Turnen","体操","🤸"),w("Mannschaft","团队","👥"),w("Training","训练","💪"),
-                w("Sieger","冠军","🏆"),w("Wettkampf","比赛","🥇")],
-                phrases: ["Ich spiele gern Fußball.","Er läuft jeden Tag.","Wir trainieren zusammen.","Sie schwimmt sehr gut."],
-                verb: vb("laufen","laufe","läufst","läuft","laufen","lauft","laufen") },
-            // 21 Gefühle 情绪
-            { words: [w("glücklich","开心","😊"),w("traurig","难过","😢"),w("wütend","生气","😠"),w("müde","累","😴"),
-                w("aufgeregt","激动","😃"),w("ängstlich","害怕","😨"),w("überrascht","惊讶","😲"),w("gelangweilt","无聊","😑"),
-                w("zufrieden","满意","😌"),w("nervös","紧张","😰")],
-                phrases: ["Ich bin glücklich.","Warum bist du traurig?","Er ist sehr müde.","Sie ist aufgeregt."],
-                verb: null },
-            // 22 Orte 地点
-            { words: [w("Park","公园","🌳"),w("Museum","博物馆","🏛️"),w("Kino","电影院","🎬"),w("Supermarkt","超市","🛒"),
-                w("Bibliothek","图书馆","📚"),w("Bäckerei","面包店","🥐"),w("Zoo","动物园","🦁"),w("Spielplatz","游乐场","🎠"),
-                w("Kirche","教堂","⛪"),w("Bahnhof","火车站","🚉")],
-                phrases: ["Ich gehe in den Park.","Das Museum ist interessant.","Wir treffen uns im Kino.","Der Supermarkt ist groß."],
-                verb: null },
-            // 23 Verkehr 交通
-            { words: [w("Auto","汽车","🚗"),w("Bus","公交车","🚌"),w("Zug","火车","🚆"),w("Fahrrad","自行车","🚲"),
-                w("Flugzeug","飞机","✈️"),w("Straßenbahn","有轨电车","🚊"),w("U-Bahn","地铁","🚇"),w("Taxi","出租车","🚕"),
-                w("Ampel","红绿灯","🚦"),w("Straße","街道","🛣️")],
-                phrases: ["Ich fahre mit dem Bus.","Der Zug kommt pünktlich.","Er fährt Fahrrad zur Arbeit.","Die Ampel ist rot."],
-                verb: vb("fahren","fahre","fährst","fährt","fahren","fahrt","fahren") },
-            // 24 Einkaufen 购物
-            { words: [w("Geld","钱","💰"),w("Preis","价格","🏷️"),w("Kasse","收银台","💳"),w("Rabatt","折扣","🔖"),
-                w("Einkaufswagen","购物车","🛒"),w("Kunde","顾客","🧑‍🤝‍🧑"),w("Verkäufer","售货员","🧑‍💼"),w("billig","便宜","💲"),
-                w("teuer","贵","💸"),w("bezahlen","付款","🧾")],
-                phrases: ["Wie viel kostet das?","Ich kaufe ein neues Hemd.","Das ist zu teuer.","Ich bezahle an der Kasse."],
-                verb: vb("kaufen","kaufe","kaufst","kauft","kaufen","kauft","kaufen") },
-            // 25 Restaurant 餐厅
-            { words: [w("Speisekarte","菜单","📋"),w("Kellner","服务员","🧑‍🍳"),w("Rechnung","账单","🧾"),w("Vorspeise","前菜","🥗"),
-                w("Hauptgericht","主菜","🍽️"),w("Nachtisch","甜点","🍮"),w("Getränk","饮料","🥤"),w("Reservierung","预订","📅"),
-                w("Trinkgeld","小费","💵"),w("lecker","好吃","😋")],
-                phrases: ["Ich möchte bestellen.","Ich trinke einen Saft.","Die Rechnung, bitte.","Das Essen ist lecker."],
-                verb: vb("trinken","trinke","trinkst","trinkt","trinken","trinkt","trinken") },
-            // 26 Grammatik sein
-            { words: [w("müde","累","😴"),w("glücklich","开心","😊"),w("krank","生病","🤒"),w("hungrig","饿","😋"),
-                w("durstig","渴","🥤"),w("fertig","完成","✅"),w("bereit","准备好","👍"),w("traurig","难过","😢"),
-                w("froh","高兴","😄"),w("wach","清醒","👀")],
-                phrases: ["Ich bin müde.","Wir sind fertig.","Sie ist krank.","Seid ihr bereit?"],
-                verb: vb("sein","bin","bist","ist","sind","seid","sind") },
-            // 27 Grammatik haben
-            { words: [w("Zeit","时间","⏰"),w("Hunger","饥饿","😋"),w("Durst","口渴","🥤"),w("Angst","害怕","😨"),
-                w("Glück","运气","🍀"),w("Idee","主意","💡"),w("Frage","问题","❓"),w("Antwort","回答","💬"),
-                w("Termin","预约","📅"),w("Erkältung","感冒","🤧")],
-                phrases: ["Ich habe Hunger.","Hast du Zeit?","Wir haben eine Frage.","Er hat eine Erkältung."],
-                verb: vb("haben","habe","hast","hat","haben","habt","haben") },
-            // 28 Fragen 提问
-            { words: [w("wer","谁","🙋"),w("was","什么","❓"),w("wo","哪里","📍"),w("wann","何时","⏰"),
-                w("warum","为什么","❗"),w("wie","怎样","🤷"),w("welche","哪个","☑️"),w("wie viel","多少(不可数)","💰"),
-                w("wie viele","多少(可数)","🔢"),w("woher","从哪来","🌍")],
-                phrases: ["Wer bist du?","Wo wohnst du?","Wann beginnt der Unterricht?","Warum lernst du Deutsch?"],
-                verb: null },
-            // 29 Präpositionen 位置
-            { words: [w("in","在...里","📥"),w("auf","在...上","⬆️"),w("unter","在...下","⬇️"),w("neben","在...旁边","↔️"),
-                w("vor","在...前","⏪"),w("hinter","在...后","⏩"),w("zwischen","在...之间","🔀"),w("über","在...上方","🔝"),
-                w("an","在...边","📌"),w("bei","在...那里","📍")],
-                phrases: ["Das Buch ist auf dem Tisch.","Die Katze ist unter dem Stuhl.","Er steht neben mir.","Das Bild hängt über dem Sofa."],
-                verb: null },
-            // 30 Adjektive 形容词
-            { words: [w("groß","大","⬆️"),w("klein","小","⬇️"),w("alt","老/旧","👴"),w("neu","新","✨"),
-                w("schön","漂亮","😍"),w("hässlich","丑","🙁"),w("schnell","快","⚡"),w("langsam","慢","🐌"),
-                w("laut","吵","🔊"),w("leise","安静","🔉")],
-                phrases: ["Das Haus ist groß.","Mein Auto ist neu.","Die Musik ist zu laut.","Er ist sehr schnell."],
-                verb: null },
-            // 31 Natur 自然
-            { words: [w("Baum","树","🌳"),w("Blume","花","🌸"),w("Berg","山","⛰️"),w("Fluss","河","🏞️"),
-                w("Wald","森林","🌲"),w("Himmel","天空","🌌"),w("Mond","月亮","🌙"),w("Stern","星星","⭐"),
-                w("See","湖","🌊"),w("Insel","岛屿","🏝️")],
-                phrases: ["Der Baum ist hoch.","Die Blumen sind bunt.","Wir wandern im Wald.","Die Sterne leuchten in der Nacht."],
-                verb: null },
-            // 32 Geburtstag 生日
-            { words: [w("Geburtstag","生日","🎂"),w("Geschenk","礼物","🎁"),w("Kerze","蜡烛","🕯️"),w("Torte","蛋糕","🍰"),
-                w("Party","派对","🎉"),w("Luftballon","气球","🎈"),w("Karte","贺卡","💌"),w("feiern","庆祝","🎊"),
-                w("Gast","客人","👥"),w("Wunsch","愿望","🌠")],
-                phrases: ["Herzlichen Glückwunsch zum Geburtstag!","Wir feiern meinen Geburtstag.","Ich bekomme ein Geschenk.","Die Torte schmeckt lecker."],
-                verb: vb("feiern","feiere","feierst","feiert","feiern","feiert","feiern") },
-            // 33 Hobbys 爱好
-            { words: [w("lesen","阅读","📖"),w("malen","画画","🎨"),w("singen","唱歌","🎤"),w("tanzen","跳舞","💃"),
-                w("fotografieren","摄影","📷"),w("basteln","手工","✂️"),w("angeln","钓鱼","🎣"),w("sammeln","收藏","🗂️"),
-                w("zeichnen","绘图","✏️"),w("musizieren","演奏音乐","🎻")],
-                phrases: ["Mein Hobby ist Lesen.","Ich lese jeden Abend.","Sie malt gern Bilder.","Er sammelt Briefmarken."],
-                verb: vb("lesen","lese","liest","liest","lesen","lest","lesen") },
-            // 34 Medien 电子
-            { words: [w("Handy","手机","📱"),w("Computer","电脑","💻"),w("Internet","网络","🌐"),w("E-Mail","邮件","📧"),
-                w("Foto","照片","📷"),w("Video","视频","🎥"),w("App","应用","📲"),w("Nachricht","消息","💬"),
-                w("Fernseher","电视","📺"),w("Kopfhörer","耳机","🎧")],
-                phrases: ["Ich schreibe eine E-Mail.","Er spielt am Computer.","Wir sehen ein Video.","Mein Handy ist neu."],
-                verb: vb("sehen","sehe","siehst","sieht","sehen","seht","sehen") },
-            // 35 Gesundheit 健康
-            { words: [w("Krankenhaus","医院","🏥"),w("Apotheke","药店","🏪"),w("Medizin","药","💊"),w("Fieber","发烧","🌡️"),
-                w("Husten","咳嗽","😷"),w("Schmerz","疼痛","🤕"),w("gesund","健康","💪"),w("krank","生病","🤒"),
-                w("Arzt","医生","🧑‍⚕️"),w("Impfung","疫苗","💉")],
-                phrases: ["Ich bin krank.","Ich habe Fieber.","Der Arzt hilft mir.","Nimm die Medizin!"],
-                verb: null },
-            // 36 Reisen 旅行
-            { words: [w("Reise","旅行","🧭"),w("Koffer","行李箱","🧳"),w("Pass","护照","🛂"),w("Hotel","酒店","🏨"),
-                w("Ticket","票","🎫"),w("Urlaub","假期","🏖️"),w("Flughafen","机场","✈️"),w("Gepäck","行李","🎒"),
-                w("Landkarte","地图","🗺️"),w("Ausland","国外","🌍")],
-                phrases: ["Wir fliegen nach Deutschland.","Ich packe meinen Koffer.","Wo ist mein Pass?","Der Urlaub beginnt morgen."],
-                verb: vb("fliegen","fliege","fliegst","fliegt","fliegen","fliegt","fliegen") },
-            // 37 Deutschland 文化
-            { words: [w("Berlin","柏林","🏙️"),w("München","慕尼黑","⛰️"),w("Brezel","碱水面包","🥨"),w("Wurst","香肠","🌭"),
-                w("Schloss","城堡","🏰"),w("Sprache","语言","🗣️"),w("Deutsch","德语","🇩🇪"),w("Oktoberfest","啤酒节","🍺"),
-                w("Weihnachtsmarkt","圣诞市场","🎄"),w("Bundesland","联邦州","🗺️")],
-                phrases: ["Berlin ist die Hauptstadt.","Ich spreche ein bisschen Deutsch.","Die Brezel schmeckt gut.","Wir besuchen das Schloss."],
-                verb: vb("sprechen","spreche","sprichst","spricht","sprechen","sprecht","sprechen") },
-            // 38 Alltag 日常
-            { words: [w("Wecker","闹钟","⏰"),w("Zahnbürste","牙刷","牙刷"),w("Hausaufgaben","家庭作业","📝"),w("Mittagessen","午饭","🍽️"),
-                w("Feierabend","下班","🕕"),w("Termin","约定","📅"),w("Einkaufsliste","购物清单","🛒"),w("Müll","垃圾","🗑️"),
-                w("Wäsche","衣物/洗衣","🧺"),w("Routine","日常安排","🔁")],
-                phrases: ["Ich putze meine Zähne.","Nach der Schule mache ich Hausaufgaben.","Ich schlafe um 22 Uhr.","Ich bringe den Müll raus."],
-                verb: vb("schlafen","schlafe","schläfst","schläft","schlafen","schlaft","schlafen") },
-            // 39 Dialoge 综合 (连接词)
-            { words: [w("und","和","➕"),w("aber","但是","⚖️"),w("oder","或者","❔"),w("weil","因为","➡️"),
-                w("dann","然后","⏭️"),w("zuerst","首先","1️⃣"),w("danach","之后","2️⃣"),w("außerdem","此外","✳️"),
-                w("trotzdem","尽管如此","⚡"),w("deshalb","所以","👉")],
-                phrases: ["Ich mag Tee, aber keinen Kaffee.","Zuerst esse ich, dann gehe ich.","Es regnet, deshalb bleibe ich zu Hause.","Er ist müde, trotzdem arbeitet er."],
-                verb: null },
-            // 40 A1 Prüfung
-            { words: [w("Prüfung","考试","📝"),w("Frage","问题","❓"),w("Antwort","回答","💬"),w("Note","分数","📊"),
-                w("Ergebnis","结果","✅"),w("Aufgabe","任务","📋"),w("richtig","正确","✔️"),w("falsch","错误","❌"),
-                w("üben","练习","🔁"),w("bestehen","通过","🎓")],
-                phrases: ["Ich übe für die Prüfung.","Die Antwort ist richtig.","Ich habe die Prüfung bestanden.","Das war eine schwere Aufgabe."],
-                verb: null },
-            // 41 A2 Perfekt (完成时 - 分词)
-            { words: [w("gemacht","做了(过去分词)","🔨"),w("gespielt","玩了","⚽"),w("gelernt","学了","📚"),w("gegessen","吃了","🍽️"),
-                w("gegangen","去了","🚶"),w("gekommen","来了","🚗"),w("gesehen","看了","👀"),w("gelesen","读了","📖"),
-                w("gefahren","开车去了","🚆"),w("gesprochen","说了","🗣️")],
-                phrases: ["Ich habe Hausaufgaben gemacht.","Wir sind ins Kino gegangen.","Hast du das Buch gelesen?","Er ist nach Berlin gefahren."],
-                verb: null },
-            // 42 A2 Modalverben
-            { words: [w("können","能/会","💪"),w("müssen","必须","❗"),w("dürfen","可以(许可)","✅"),w("wollen","想要","🎯"),
-                w("sollen","应该","📋"),w("mögen","喜欢","❤️"),w("möchten","想要(礼貌)","🙏"),w("brauchen","需要","🔑"),
-                w("vielleicht","也许","🤔"),w("unbedingt","一定","💯")],
-                phrases: ["Ich kann Deutsch sprechen.","Du musst pünktlich sein.","Wir dürfen hier nicht rauchen.","Ich möchte einen Kaffee."],
-                verb: vb("können","kann","kannst","kann","können","könnt","können") },
-            // 43 A2 Nebensätze (从句连词)
-            { words: [w("weil","因为","➡️"),w("dass","(引导宾语从句)","💭"),w("wenn","如果/每当","❓"),w("obwohl","尽管","⚡"),
-                w("damit","以便","🎯"),w("bevor","在...之前","⏪"),w("nachdem","在...之后","⏩"),w("während","在...期间","⏳"),
-                w("sobald","一...就","⏰"),w("falls","万一","🎲")],
-                phrases: ["Ich bleibe zu Hause, weil ich krank bin.","Ich glaube, dass er recht hat.","Wenn es regnet, bleibe ich drinnen.","Obwohl es kalt ist, gehe ich raus."],
-                verb: null },
-            // 44 A2 Dativ/Akkusativ (介词)
-            { words: [w("mit","与...一起","🤝"),w("nach","朝/之后","➡️"),w("bei","在...那里","📍"),w("seit","自从","⏳"),
-                w("von","来自","🔙"),w("zu","去/朝向","🎯"),w("für","为了","🎁"),w("ohne","没有","🚫"),
-                w("durch","穿过","🌀"),w("gegen","反对/大约","⚔️")],
-                phrases: ["Ich fahre mit dem Bus.","Das Geschenk ist für dich.","Wir gehen durch den Park.","Er wohnt seit einem Jahr hier."],
-                verb: null },
-            // 45 A2 Adjektivdeklination
-            { words: [w("praktisch","实用的","🔧"),w("bequem","舒适的","🛋️"),w("wichtig","重要的","❗"),w("notwendig","必要的","✅"),
-                w("typisch","典型的","🏷️"),w("modern","现代的","✨"),w("klassisch","经典的","🎻"),w("einfach","简单的","👍"),
-                w("schwierig","困难的","😓"),w("interessant","有趣的","🤓")],
-                phrases: ["Das ist ein praktisches Auto.","Ich trage bequeme Schuhe.","Das ist eine wichtige Frage.","Deutsch ist manchmal schwierig."],
-                verb: null },
-            // 46 A2 Reflexiv (反身动词)
-            { words: [w("sich freuen","高兴","😊"),w("sich waschen","洗澡","🚿"),w("sich anziehen","穿衣","👕"),w("sich beeilen","赶快","⏱️"),
-                w("sich erinnern","记得","🧠"),w("sich interessieren","感兴趣","🤔"),w("sich ärgern","生气","😠"),w("sich entspannen","放松","😌"),
-                w("sich verabreden","约定见面","📅"),w("sich vorstellen","自我介绍","🙋")],
-                phrases: ["Ich freue mich auf die Ferien.","Er wäscht sich jeden Morgen.","Wir müssen uns beeilen.","Sie interessiert sich für Musik."],
-                verb: { verb: "sich freuen", forms: { "ich": "freue mich", "du": "freust dich", "er / sie / es": "freut sich",
-                    "wir": "freuen uns", "ihr": "freut euch", "sie / Sie": "freuen sich" } } },
-            // 47 A2 Temporal (时间状语)
-            { words: [w("früher","以前","⏮️"),w("später","以后","⏭️"),w("gleich","马上","⏱️"),w("neulich","最近","📅"),
-                w("demnächst","不久后","🔜"),w("inzwischen","与此同时","⏳"),w("mittlerweile","目前为止","🕰️"),w("vorhin","刚才","🕐"),
-                w("künftig","将来","🔮"),w("derzeit","目前","📍")],
-                phrases: ["Früher habe ich in Berlin gewohnt.","Ich komme gleich.","Er hat sich neulich verletzt.","Mittlerweile spreche ich gut Deutsch."],
-                verb: null },
-            // 48 A2 Komparativ (比较级/最高级)
-            { words: [w("größer","更大","⬆️"),w("kleiner","更小","⬇️"),w("schneller","更快","⚡"),w("langsamer","更慢","🐌"),
-                w("besser","更好","👍"),w("schlechter","更差","👎"),w("am größten","最大","🔝"),w("am schnellsten","最快","🚀"),
-                w("mehr","更多","➕"),w("weniger","更少","➖")],
-                phrases: ["Er ist größer als ich.","Das Auto ist schneller als das Fahrrad.","Sie spricht besser Deutsch als ich.","Das ist das beste Restaurant."],
-                verb: null },
-            // 49 A2 Genitiv (第二格)
-            { words: [w("des Vaters","父亲的","👨"),w("der Mutter","母亲的","👩"),w("meines Bruders","我兄弟的","👦"),w("ihres Freundes","她朋友的","🤝"),
-                w("wegen","由于","➡️"),w("trotz","尽管","⚡"),w("während","在...期间","⏳"),w("innerhalb","在...之内","📥"),
-                w("außerhalb","在...之外","📤"),w("statt","而不是","🔄")],
-                phrases: ["Das ist das Auto meines Vaters.","Wegen des Regens bleiben wir zu Hause.","Trotz der Kälte gehen wir spazieren.","Das Haus meiner Oma ist groß."],
-                verb: null },
-            // 50 A2 Finale (总复习)
-            { words: [w("Wortschatz","词汇量","📖"),w("Grammatik","语法","📐"),w("Fortschritt","进步","📈"),w("Ziel","目标","🎯"),
-                w("Erfolg","成功","🏆"),w("üben","练习","🔁"),w("wiederholen","复习","🔄"),w("zusammenfassen","总结","📝"),
-                w("verstehen","理解","💡"),w("beherrschen","掌握","🏅")],
-                phrases: ["Ich habe viel Fortschritt gemacht.","Wir wiederholen den Wortschatz.","Mein Ziel ist fließend Deutsch.","Du beherrschst die Grammatik gut!"],
-                verb: null },
-        ];
-
-        for (let i = 0; i < 45; i++) {
-            const id = i + 6;
-            const d = lessonData[i];
-            const dialogLines = [];
-            d.phrases.forEach((p, idx) => {
-                dialogLines.push(`${idx % 2 === 0 ? 'A' : 'B'}: ${p}`);
-            });
-            const dialogs = [{ sp: "Übung", en: "对话练习", lines: dialogLines }];
-            LESSONS.push(L(id, lessonTitles[i] || `Lektion ${id}`, lessonThemes[i] || "📚",
-                d.words,
-                d.phrases,
-                dialogs,
-                d.verb
-            ));
-        }
+        const LESSONS = [{"id": 1, "title": "Hallo! 问候", "theme": "👋", "words": [["Hallo", "你好", "👋"], ["Tschüss", "再见", "🚶"], ["Danke", "谢谢", "🙏"], ["Bitte", "请/不客气", "🤲"], ["ja", "是", "✅"], ["nein", "不", "❌"], ["gut", "好", "👍"], ["schlecht", "不好", "👎"], ["Lehrer", "老师", "👨‍🏫"], ["Schüler", "学生", "🧒"], ["Buch", "书", "📘"], ["Stift", "笔", "✏️"]], "phrases": ["Hallo!", "Tschüss!", "Danke!", "Bitte!", "Wie geht's?", "Mir geht's gut."], "dialogs": [{"sp": "Lehrer", "en": "老师", "lines": ["A: Guten Morgen, Herr Lehrer!", "B: Guten Morgen! Wie geht es dir?"]}], "verbData": {"verb": "sein", "forms": {"ich": "bin", "du": "bist", "er / sie / es": "ist", "wir": "sind", "ihr": "seid", "sie / Sie": "sind"}}}, {"id": 2, "title": "Ich heiße... 介绍", "theme": "🪪", "words": [["ich", "我", "🙋"], ["du", "你", "👉"], ["er", "他", "🙋‍♂️"], ["sie", "她", "🙋‍♀️"], ["wir", "我们", "👨‍👩‍👧"], ["Name", "名字", "📛"], ["Junge", "男孩", "👦"], ["Mädchen", "女孩", "👧"], ["Kind", "孩子", "🧒"], ["Freund", "朋友", "🤝"], ["Deutschland", "德国", "🇩🇪"], ["China", "中国", "🇨🇳"]], "phrases": ["Ich heiße Leo.", "Wie heißt du?", "Ich komme aus China.", "Ich bin ein Schüler."], "dialogs": [{"sp": "Anna", "en": "安娜", "lines": ["A: Hallo! Ich heiße Anna.", "B: Hallo Anna! Ich heiße Tom.", "A: Woher kommst du?", "B: Ich komme aus China."]}], "verbData": {"verb": "heißen", "forms": {"ich": "heiße", "du": "heißt", "er / sie / es": "heißt", "wir": "heißen", "ihr": "heißt", "sie / Sie": "heißen"}}}, {"id": 3, "title": "Zahlen 1-20", "theme": "🔢", "words": [["eins", "一", "1️⃣"], ["zwei", "二", "2️⃣"], ["drei", "三", "3️⃣"], ["vier", "四", "4️⃣"], ["fünf", "五", "5️⃣"], ["sechs", "六", "6️⃣"], ["sieben", "七", "7️⃣"], ["acht", "八", "8️⃣"], ["neun", "九", "9️⃣"], ["zehn", "十", "🔟"], ["elf", "十一", "1️⃣1️⃣"], ["zwölf", "十二", "1️⃣2️⃣"]], "phrases": ["Ich bin elf.", "Wie alt?", "Zwei Bücher.", "Zehn Euro."], "dialogs": [{"sp": "Tom", "en": "汤姆", "lines": ["A: Wie alt?", "B: Zwölf.", "A: Ich bin elf."]}], "verbData": null}, {"id": 4, "title": "Farben 颜色", "theme": "🎨", "words": [["rot", "红色", "🔴"], ["blau", "蓝色", "🔵"], ["gelb", "黄色", "🟡"], ["grün", "绿色", "🟢"], ["schwarz", "黑色", "⚫"], ["weiß", "白色", "⚪"], ["braun", "棕色", "🟤"], ["rosa", "粉色", "🌸"], ["orange", "橙色", "🟠"], ["lila", "紫色", "🟣"]], "phrases": ["Der Ball ist blau.", "Meine Tasche ist rot.", "Welche Farbe?", "Das ist bunt!"], "dialogs": [{"sp": "Lena", "en": "莱娜", "lines": ["A: Welche Farbe?", "B: Braun.", "A: Schwarz-weiß."]}], "verbData": null}, {"id": 5, "title": "Familie 家庭", "theme": "👨‍👩‍👧", "words": [["Mama", "妈妈", "👩"], ["Papa", "爸爸", "👨"], ["Mutter", "母亲", "母亲"], ["Vater", "父亲", "父亲"], ["Bruder", "兄弟", "👦"], ["Schwester", "姐妹", "👧"], ["Oma", "奶奶", "👵"], ["Opa", "爷爷", "👴"], ["Familie", "家庭", "👨‍👩‍👧"], ["Baby", "宝宝", "👶"], ["Eltern", "父母", "👪"], ["Cousin", "表兄弟", "🧒"]], "phrases": ["Meine Mama.", "Ich habe Bruder.", "Große Familie.", "Mein Vater."], "dialogs": [{"sp": "Emma", "en": "艾玛", "lines": ["A: Meine Familie.", "B: Wer?", "A: Mama.", "B: Bruder?"]}], "verbData": {"verb": "haben", "forms": {"ich": "habe", "du": "hast", "er / sie / es": "hat", "wir": "haben", "ihr": "habt", "sie / Sie": "haben"}}}, {"id": 6, "title": "Schule 学校", "theme": "🏫", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 7, "title": "Tiere 动物", "theme": "🐶", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 8, "title": "Obst 水果", "theme": "🍎", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 9, "title": "Essen 食物", "theme": "🍽️", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 10, "title": "Körper 身体", "theme": "🧍", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 11, "title": "Kleidung 衣服", "theme": "👕", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 12, "title": "Zuhause 家里", "theme": "🏠", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 13, "title": "Spielzeug 玩具", "theme": "🧸", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 14, "title": "Verben 1 动作", "theme": "🏃", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 15, "title": "Verben 2 日常", "theme": "🌅", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 16, "title": "Wetter 天气", "theme": "☀️", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 17, "title": "Wochentage 星期", "theme": "📅", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 18, "title": "Monate 月份", "theme": "🗓️", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 19, "title": "Zeit 时间", "theme": "🕒", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 20, "title": "Sport 运动", "theme": "⚽", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 21, "title": "Gefühle 情绪", "theme": "😊", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 22, "title": "Orte 地点", "theme": "📍", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 23, "title": "Verkehr 交通", "theme": "🚌", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 24, "title": "Einkaufen 购物", "theme": "🛒", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 25, "title": "Restaurant 餐厅", "theme": "🍴", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 26, "title": "Grammatik sein", "theme": "🧩", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 27, "title": "Grammatik haben", "theme": "🎒", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 28, "title": "Fragen 提问", "theme": "❓", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 29, "title": "Präpositionen 位置", "theme": "📦", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 30, "title": "Adjektive 形容词", "theme": "✨", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 31, "title": "Natur 自然", "theme": "🌳", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 32, "title": "Geburtstag 生日", "theme": "🎂", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 33, "title": "Hobbys 爱好", "theme": "🎮", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 34, "title": "Medien 电子", "theme": "💻", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 35, "title": "Gesundheit 健康", "theme": "🏥", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 36, "title": "Reisen 旅行", "theme": "🧳", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 37, "title": "Deutschland 文化", "theme": "🇩🇪", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 38, "title": "Alltag 日常", "theme": "🏡", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 39, "title": "Dialoge 综合", "theme": "💬", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 40, "title": "A1 Prüfung", "theme": "🏆", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 41, "title": "A2 Perfekt", "theme": "⏳", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 42, "title": "A2 Modalverben", "theme": "🔧", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 43, "title": "A2 Nebensätze", "theme": "🔗", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 44, "title": "A2 Dativ/Akkusativ", "theme": "🗝️", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 45, "title": "A2 Adjektivdeklination", "theme": "🌈", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 46, "title": "A2 Reflexiv", "theme": "🔄", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 47, "title": "A2 Temporal", "theme": "🕰️", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 48, "title": "A2 Komparativ", "theme": "📊", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 49, "title": "A2 Genitiv", "theme": "🔑", "words": [], "phrases": [], "dialogs": [], "verbData": null}, {"id": 50, "title": "A2 Finale", "theme": "🎓", "words": [], "phrases": [], "dialogs": [], "verbData": null}];
 
         // ============================================================
         //  ROLES
@@ -1265,7 +854,7 @@
         // ============================================================
         //  CORE FUNCTIONS
         // ============================================================
-        const FIRST_UNLOCKED_LESSON = 12;
+        const FIRST_UNLOCKED_LESSON = 5;
 
         function keyFor(name) { return "dqv7_" + name.toLowerCase(); }
 
@@ -2258,39 +1847,43 @@
         window.startMixedGame = startMixedGame;
     </script>
 
+
+<style>
+#dqBuy{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,18,32,.72)}
+#dqBuy[hidden]{display:none}
+#dqBuy .box{max-width:440px;width:100%;background:#fff;border-radius:14px;padding:26px 24px;box-shadow:0 20px 50px rgba(0,0,0,.35);border-top:5px solid #C89B3C;color:#0F172A;text-align:left;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+#dqBuy h3{font-size:21px;margin:0 0 10px}
+#dqBuy p{font-size:15px;line-height:1.55;margin:0 0 8px;color:#334155}
+#dqBuy .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#dqBuy .go{display:inline-block;background:#0F172A;color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:8px}
+#dqBuy .x{background:none;border:1px solid #C9D0DB;color:#0F172A;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:14px}
+#dqBuy .wx{font-size:13px;color:#475569;margin-top:12px}
+</style>
+<div id="dqBuy" hidden role="dialog" aria-modal="true" aria-labelledby="dqBuyT"><div class="box">
+<h3 id="dqBuyT">🔒 完整版 · Vollversion</h3>
+<p>第 6–50 课在完整版中。购买后，您会收到专属链接和访问码。</p>
+<p>Lektion 6–50 sind in der Vollversion enthalten. Nach dem Kauf erhalten Sie einen persönlichen Link mit Zugangscode.</p>
+<div class="btnrow"><a class="go" href="https://sinobridge-ai.com/zh/sprachloesungen.html#kontakt" target="_blank" rel="noopener">购买完整版 · Vollversion kaufen</a><button class="x" type="button" onclick="dqBuyClose()">关闭 · Schließen</button></div>
+<div class="wx">微信 / WeChat: 619570393</div>
+</div></div>
 <script>
-/* Stage code lock (SinoBridge): Lektion 1-12 frei, Code A1 bis Lektion 25, Code A1 + A2 bis Lektion 50 */
+/* Gratisversion: nur Lektion 1–5. Inhalte ab Lektion 6 sind in dieser Datei nicht enthalten. */
 (function(){
- var SALT='dq-lea-2026',B32='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
- function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h>>>0}
- function chk(st,b){var h=fnv(st+b+SALT),o='';for(var i=0;i<4;i++){o+=B32[h&31];h>>>=5}return o}
- function norm(c){return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
- function stageOf(c){c=norm(c);var m=/^DQ(A1|A2)([A-Z0-9]{4})([A-Z0-9]{4})$/.exec(c);return (m&&chk(m[1],m[2])===m[3])?m[1]:null}
- function lic(){try{return JSON.parse(localStorage.getItem('dq_license')||'{}')}catch(e){return {}}}
- function cap(){var L=lic();return (L.A1&&L.A2)?50:(L.A1?25:FIRST_UNLOCKED_LESSON)}
- function status(){var L=lic(),el=document.getElementById('dqLicStatus');if(!el)return;
-   el.textContent=(L.A1&&L.A2)?'✅ A1 + A2 已解锁（全部 50 课）':(L.A1?'✅ A1 已解锁（第 1–25 课）· A2 需另购兑换码':'第 1–12 课免费 · 输入兑换码解锁 A1 / A2')}
- maybeAutoUnlock=function(){
-   if(!user)return false;var c=Math.min(LESSONS.length,cap()),changed=false;
-   while(user.unlocked<c&&getLessonProgress(user.unlocked)>=100){user.unlocked++;changed=true}
-   if(user.unlocked>c){user.unlocked=c;changed=true}
-   if(changed){user.lastLesson=Math.min(Math.max(user.lastLesson||1,1),user.unlocked);save()}
-   return changed};
- var _home=renderHome;
- renderHome=function(){maybeAutoUnlock();_home.apply(this,arguments);status()};
- unlockNext=function(){
-   if(!user)return;var changed=maybeAutoUnlock();renderHome();show('lessons');
-   if(!changed){
-     if(user.unlocked>=cap()&&getLessonProgress(user.unlocked)>=100&&user.unlocked<LESSONS.length){alert('🔑 恭喜完成！继续学习需要兑换码，请在首页输入。Weiter geht es mit einem Freischaltcode auf der Startseite.')}
-     else alert('⏳ 请先完成当前课程的全部任务，系统会自动解锁下一课。')}};
- window.dqRedeem=function(){
-   var inp=document.getElementById('dqCode'),st=stageOf(inp.value);
-   if(!st){alert('❌ 兑换码不正确，请检查格式 DQA1-XXXX-XXXX。Der Code stimmt nicht.');return}
-   var L=lic();L[st]=norm(inp.value);try{localStorage.setItem('dq_license',JSON.stringify(L))}catch(e){}
-   inp.value='';
-   if(st==='A2'&&!L.A1)alert('✅ A2 兑换码已保存。A2 在解锁 A1 之后生效。');else alert('🎉 '+st+' 已解锁！');
-   if(user){maybeAutoUnlock();renderHome()}status()};
- status();
+ var FREE_MAX=5;
+ function clamp(){ if(user&&(user.unlocked>FREE_MAX||(user.lastLesson||1)>FREE_MAX)){
+   user.unlocked=Math.min(user.unlocked||1,FREE_MAX); if((user.lastLesson||1)>FREE_MAX) user.lastLesson=1; save(); } }
+ window.dqBuy=function(){ document.getElementById('dqBuy').hidden=false; };
+ window.dqBuyClose=function(){ document.getElementById('dqBuy').hidden=true; };
+ document.getElementById('dqBuy').addEventListener('click',function(e){ if(e.target===this) dqBuyClose(); });
+ maybeAutoUnlock=function(){ clamp(); return false; };
+ var _home=renderHome; renderHome=function(){ clamp(); return _home.apply(this,arguments); };
+ var _open=openLesson; openLesson=function(id){ if(id>FREE_MAX){ dqBuy(); return; } return _open.apply(this,arguments); };
+ var _grid=renderLessonGrid; renderLessonGrid=function(){ _grid.apply(this,arguments);
+   var cards=document.getElementById('lessonGrid').children;
+   for(var i=FREE_MAX;i<cards.length;i++){ cards[i].onclick=dqBuy; cards[i].style.cursor='pointer'; cards[i].title='完整版 · Vollversion'; } };
+ unlockNext=function(){ if(!user) return; clamp(); renderHome(); show('lessons');
+   if(getLessonProgress(FREE_MAX)>=100) dqBuy(); else alert('⏳ 请先完成当前课程的全部任务。'); };
+ window.openLesson=openLesson; window.unlockNext=unlockNext; window.renderLessonGrid=renderLessonGrid; window.renderHome=renderHome;
 })();
 </script>
 </body>

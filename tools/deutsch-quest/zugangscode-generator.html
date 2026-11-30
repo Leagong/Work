@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsch Quest · Zugangscode-Generator (intern)</title>
+<style>
+ body{margin:0;background:#F6F7F9;color:#0F172A;font:16px/1.55 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+ main{max-width:640px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+ h1{font-size:24px;margin:0 0 4px} .muted{color:#475569;font-size:14px}
+ .card{background:#fff;border:1px solid #DFE3EA;border-top:4px solid #C89B3C;border-radius:12px;padding:20px;margin-top:18px}
+ label{font-size:14px;font-weight:600} input{font-size:16px;padding:8px 10px;border:1px solid #C9D0DB;border-radius:6px;width:90px}
+ button{font-size:15px;font-weight:700;padding:10px 16px;border:0;border-radius:8px;background:#0F172A;color:#fff;cursor:pointer;margin-left:8px}
+ .out{margin-top:16px} .k{font-size:13px;color:#475569;margin:12px 0 4px}
+ code,pre{font-family:"SF Mono",Consolas,monospace} .code{font-size:22px;font-weight:700;letter-spacing:.05em}
+ pre{white-space:pre-wrap;word-break:break-all;background:#0B1220;color:#E8ECF3;padding:12px;border-radius:8px;font-size:12.5px}
+ .copy{background:#C89B3C;color:#0B1220;margin:0;font-size:13px;padding:6px 12px}
+</style>
+</head>
+<body><main>
+<h1>Deutsch Quest · 访问码生成器</h1>
+<p class="muted">Nur für Lea, lokal öffnen (Doppelklick). Wird nicht veröffentlicht. · 只在自己电脑上打开，不上传网站。</p>
+<div class="card">
+ <label for="nr">买家编号 · Käufer-Nr.</label> <input id="nr" type="number" min="1" value="11"><button id="go">生成 · Erzeugen</button>
+ <div class="out" id="out" hidden>
+  <div class="k">① 发给买家的访问码 · Code für den Käufer</div>
+  <div class="code" id="code"></div>
+  <div class="k">② 复制这一行，粘贴到 access.js 的 <code>];</code> 前面 · Diese Zeile in access.js vor <code>];</code> einfügen</div>
+  <pre id="line"></pre>
+  <button class="copy" id="cp">复制这一行 · Zeile kopieren</button>
+ </div>
+</div>
+<script>
+const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function rnd(n){const b=new Uint32Array(n);crypto.getRandomValues(b);return [...b].map(x=>A[x%A.length]).join('')}
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+document.getElementById('go').onclick=async()=>{
+ const nr=String(Math.max(1,parseInt(document.getElementById('nr').value||'1',10))).padStart(3,'0');
+ const r=rnd(8), code=`DQ-${nr}-${r.slice(0,4)}-${r.slice(4)}`;
+ const h=await sha(code.toUpperCase().replace(/[^A-Z0-9]/g,''));
+ const d=new Date().toISOString().slice(0,10);
+ document.getElementById('code').textContent=code;
+ document.getElementById('line').textContent=`  { id: "DQ-${nr}", hash: "${h}", active: true, note: "angelegt ${d}" },`;
+ document.getElementById('out').hidden=false;
+};
+document.getElementById('cp').onclick=()=>{const t=document.getElementById('line').textContent;
+ navigator.clipboard.writeText(t).then(()=>{cp.textContent='已复制 ✓ · Kopiert ✓'},()=>{getSelection().selectAllChildren(document.getElementById('line'))})};
+</script>
+</main></body>
+</html>
