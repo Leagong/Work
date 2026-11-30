@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deutsch Quest · Zugangscode-Generator (intern)</title>
+<title>Deutsch Quest · Konto anlegen (intern)</title>
 <style>
  body{margin:0;background:#F6F7F9;color:#0F172A;font:16px/1.55 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
  main{max-width:640px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
@@ -18,12 +18,15 @@
 </style>
 </head>
 <body><main>
-<h1>Deutsch Quest · 访问码生成器</h1>
+<h1>Deutsch Quest · 新建孩子账号</h1>
 <p class="muted">Nur für Lea, lokal öffnen (Doppelklick). Wird nicht veröffentlicht. · 只在自己电脑上打开，不上传网站。</p>
 <div class="card">
- <label for="nr">买家编号 · Käufer-Nr.</label> <input id="nr" type="number" min="1" value="11"><button id="go">生成 · Erzeugen</button>
+ <label for="nr">编号 · Nr.</label> <input id="nr" type="number" min="1" value="2">
+ <div style="margin-top:12px"><label for="u">用户名 · Benutzername</label><br><input id="u" style="width:220px" placeholder="z. B. mia"></div>
+ <div style="margin-top:12px"><label for="pw">密码（留空自动生成）· Passwort (leer = automatisch)</label><br><input id="pw" style="width:220px"></div>
+ <button id="go" style="margin:14px 0 0">生成 · Erzeugen</button>
  <div class="out" id="out" hidden>
-  <div class="k">① 发给买家的访问码 · Code für den Käufer</div>
+  <div class="k">① 发给孩子 / 家长 · An Kind / Eltern</div>
   <div class="code" id="code"></div>
   <div class="k">② 复制这一行，粘贴到 access.js 的 <code>];</code> 前面 · Diese Zeile in access.js vor <code>];</code> einfügen</div>
   <pre id="line"></pre>
@@ -31,15 +34,15 @@
  </div>
 </div>
 <script>
-const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-function rnd(n){const b=new Uint32Array(n);crypto.getRandomValues(b);return [...b].map(x=>A[x%A.length]).join('')}
+const W=["baer","fuchs","hase","igel","katze","hund","eule","pinguin","panda","tiger","loewe","delfin","maus","pferd","biene","wal"];
+function rint(n){const b=new Uint32Array(1);crypto.getRandomValues(b);return b[0]%n}
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 document.getElementById('go').onclick=async()=>{
  const nr=String(Math.max(1,parseInt(document.getElementById('nr').value||'1',10))).padStart(3,'0');
- const r=rnd(8), code=`DQ-${nr}-${r.slice(0,4)}-${r.slice(4)}`;
- const h=await sha(code.toUpperCase().replace(/[^A-Z0-9]/g,''));
- const d=new Date().toISOString().slice(0,10);
- document.getElementById('code').textContent=code;
+ const u=document.getElementById('u').value.trim().toLowerCase(); if(!u){alert('请先填用户名');return}
+ const pw=document.getElementById('pw').value.trim()||(W[rint(W.length)]+(100+rint(900)));
+ const h=await sha(u+':'+pw.replace(/[^0-9A-Za-z]/g,'')); const d=new Date().toISOString().slice(0,10);
+ document.getElementById('code').textContent=`用户名 ${u} · 密码 ${pw}`;
  document.getElementById('line').textContent=`  { id: "DQ-${nr}", hash: "${h}", active: true, note: "angelegt ${d}" },`;
  document.getElementById('out').hidden=false;
 };
