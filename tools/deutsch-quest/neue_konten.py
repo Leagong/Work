@@ -23,8 +23,9 @@ for a in args:
     user, _, pw = a.partition(":")
     user = user.strip().lower()
     pw = pw.strip() or secrets.choice(WORDS) + str(secrets.randbelow(900) + 100)
+    pwn = re.sub(r"[^0-9A-Za-z]", "", pw)  # Punkte/Bindestriche/Leerzeichen zählen nicht
     nr += 1
-    h = hashlib.sha256(f"{user}:{pw}".encode()).hexdigest()
+    h = hashlib.sha256(f"{user}:{pwn}".encode()).hexdigest()
     lines.append(f'  {{ id: "DQ-{nr:03d}", hash: "{h}", active: true, note: "angelegt {today}" }},\n')
     rows.append(f"DQ-{nr:03d},{user},{pw},{today}")
 s = s.replace("\n];", "\n" + "".join(lines).rstrip("\n") + "\n];", 1)

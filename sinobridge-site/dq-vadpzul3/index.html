@@ -2314,7 +2314,7 @@
  if(document.readyState==='complete') setTimeout(restore,0); else window.addEventListener('load',function(){setTimeout(restore,0)});
  var f=document.getElementById('dqGateForm'),iu=document.getElementById('dqGateUser'),ip=document.getElementById('dqGatePass'),err=document.getElementById('dqGateErr'),btn=document.getElementById('dqGateBtn');
  f.addEventListener('submit',function(ev){ev.preventDefault();err.textContent='';
-   var u=nu(iu.value),p=String(ip.value||'').trim(); if(!u||!p) return;
+   var u=nu(iu.value),p=String(ip.value||'').replace(/[^0-9A-Za-z]/g,''); if(!u||!p) return;
    if(!window.crypto||!crypto.subtle){err.textContent='请使用最新版浏览器打开 · Bitte einen aktuellen Browser verwenden.';return}
    btn.disabled=true;
    sha(u+':'+p).then(function(h){btn.disabled=false;

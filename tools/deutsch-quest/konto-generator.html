@@ -41,7 +41,7 @@ document.getElementById('go').onclick=async()=>{
  const nr=String(Math.max(1,parseInt(document.getElementById('nr').value||'1',10))).padStart(3,'0');
  const u=document.getElementById('u').value.trim().toLowerCase(); if(!u){alert('请先填用户名');return}
  const pw=document.getElementById('pw').value.trim()||(W[rint(W.length)]+(100+rint(900)));
- const h=await sha(u+':'+pw); const d=new Date().toISOString().slice(0,10);
+ const h=await sha(u+':'+pw.replace(/[^0-9A-Za-z]/g,'')); const d=new Date().toISOString().slice(0,10);
  document.getElementById('code').textContent=`用户名 ${u} · 密码 ${pw}`;
  document.getElementById('line').textContent=`  { id: "DQ-${nr}", hash: "${h}", active: true, note: "angelegt ${d}" },`;
  document.getElementById('out').hidden=false;
