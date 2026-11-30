@@ -669,7 +669,7 @@
                 <input id="loginName" placeholder="用户名 (z.B. Lena)" style="margin:8px 0;">
                 <input id="loginPass" type="password" placeholder="密码" style="margin:8px 0;">
                 <button class="login-btn" onclick="login()">🚀 开始冒险</button>
-                <p class="small muted" style="margin-top:12px;">每课需100%任务完成解锁下一课</p>
+                <p class="small muted" style="margin-top:12px;">完整版 · 全部 50 课已开放</p>
                 <p class="small muted" style="margin-top:4px;">答对加分 · 答错扣分 (最低0分)</p>
                 <div style="margin-top:12px;padding:10px;background:#e8effa;border-radius:12px;font-size:13px;color:#3d5f8a;">
                     💡 提示：如无法登录，请尝试 <b>清除浏览器缓存</b> 或使用 <b>无痕模式</b>
@@ -1264,7 +1264,7 @@
         // ============================================================
         //  CORE FUNCTIONS
         // ============================================================
-        const FIRST_UNLOCKED_LESSON = 12;
+        const FIRST_UNLOCKED_LESSON = 50;
 
         function keyFor(name) { return "dqv7_" + name.toLowerCase(); }
 
@@ -1591,7 +1591,7 @@
                 `${activeLesson.theme} · ${activeLesson.words.length} Wörter · ${activeLesson.phrases.length} Sätze`;
             document.getElementById('lessonSub').style.color = '#3d5f8a';
             const pct = getLessonProgress(id);
-            document.getElementById('lessonProgress').textContent = `📊 ${Math.round(pct)}%  ${pct>=100?'✅ 可解锁':'⏳ 需100%正确才能解锁下一课'}`;
+            document.getElementById('lessonProgress').textContent = `📊 ${Math.round(pct)}%  ${pct>=100?'✅ 已完成':'⏳ 完成全部任务即可打勾'}`;
             const note = document.getElementById('stageLockNote');
             if (note) note.textContent = '';
             window._writeState = null;
@@ -1808,7 +1808,7 @@
                 const pct = getLessonProgress(activeLesson.id);
                 maybeAutoUnlock();
                 renderTaskStatus();
-                document.getElementById('lessonProgress').textContent = `📊 ${Math.round(pct)}%  ${pct>=100?'✅ 可解锁':'⏳ 需100%正确才能解锁下一课'}`;
+                document.getElementById('lessonProgress').textContent = `📊 ${Math.round(pct)}%  ${pct>=100?'✅ 已完成':'⏳ 完成全部任务即可打勾'}`;
                 updateStatus();
                 renderHome();
                 updateTabLocks();
